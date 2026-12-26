@@ -1,0 +1,9 @@
+node_modules
+dist
+.next
+.local
+coverage
+playwright-report
+test-results
+apps/api/uploads
+

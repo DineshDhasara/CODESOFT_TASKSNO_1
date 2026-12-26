@@ -1,0 +1,51 @@
+{
+  "name": "dhasara",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DHASARA — Intelligent Student Management System (Education. Simplified.)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c indigo,violet \"npm run dev -w @dhasara/api\" \"npm run dev -w @dhasara/web\"",
+    "dev:api": "npm run dev -w @dhasara/api",
+    "dev:web": "npm run dev -w @dhasara/web",
+    "build": "npm run build -w @dhasara/shared && npm run build -w @dhasara/api && npm run build -w @dhasara/web",
+    "build:shared": "npm run build -w @dhasara/shared",
+    "build:api": "npm run build -w @dhasara/api",
+    "build:web": "npm run build -w @dhasara/web",
+    "db:generate": "npm run db:generate -w @dhasara/api",
+    "db:migrate": "npm run db:migrate -w @dhasara/api",
+    "db:migrate:deploy": "npm run db:migrate:deploy -w @dhasara/api",
+    "db:seed": "npm run db:seed -w @dhasara/api",
+    "db:studio": "npm run db:studio -w @dhasara/api",
+    "typecheck": "npm run typecheck -w @dhasara/shared && npm run typecheck -w @dhasara/api && npm run typecheck -w @dhasara/web",
+    "lint": "npm run lint -w @dhasara/web && eslint \"packages/shared/src/**/*.ts\" \"apps/api/src/**/*.ts\"",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,json,md,css}\"",
+    "test": "vitest run",
+    "test:unit": "vitest run packages/shared",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "eslint": "^9.25.1",
+    "prettier": "^3.5.3",
+    "typescript": "5.8.3",
+    "vitest": "^3.1.2",
+    "supertest": "^7.1.0",
+    "@types/supertest": "^6.0.3",
+    "@playwright/test": "^1.52.0",
+    "typescript-eslint": "^8.31.0"
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
