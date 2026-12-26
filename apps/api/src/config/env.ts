@@ -20,7 +20,7 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((v) => v === "true"),
-  UPLOAD_DIR: z.string().default("./uploads"),
+  UPLOAD_DIR: z.string().default(process.env.VERCEL ? "/tmp/dhasara-uploads" : "./uploads"),
   MAX_UPLOAD_SIZE_MB: z.coerce.number().positive().max(25).default(5),
   DEFAULT_TIMEZONE: z.string().default("Asia/Kolkata"),
   DEFAULT_CURRENCY: z.string().default("INR"),
@@ -28,9 +28,21 @@ const envSchema = z.object({
 
 export const env = envSchema.parse(process.env);
 
-export const allowedOrigins = env.ALLOWED_ORIGINS.split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
+const vercelOrigins = [
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "",
+].filter(Boolean);
+
+export const allowedOrigins = Array.from(
+  new Set([
+    ...env.ALLOWED_ORIGINS.split(",")
+      .map((o) => o.trim())
+      .filter(Boolean),
+    ...vercelOrigins,
+  ]),
+);
 
 export const isProduction = env.NODE_ENV === "production";
 export const isDemoEnabled = !isProduction && env.ENABLE_DEMO_ACCOUNTS;

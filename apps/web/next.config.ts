@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async rewrites() {
+    // On Vercel Services, top-level vercel.json rewrites route /api/(.*) to the api service.
+    if (process.env.VERCEL) {
+      return [];
+    }
     return [
       {
         source: "/api/v1/:path*",
